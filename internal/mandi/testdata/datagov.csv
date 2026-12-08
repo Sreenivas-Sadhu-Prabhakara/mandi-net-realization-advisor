@@ -1,0 +1,9 @@
+State,District,Market,Commodity,Variety,Grade,Arrival_Date,Min_x0020_Price,Max_x0020_Price,Modal_x0020_Price
+Karnataka,Kolar,Kolar,Tomato,Hybrid,FAQ,02/12/2026,1200,2000,1600
+Karnataka,Kolar,Kolar,Tomato,Local,FAQ,02/12/2026,1000,1800,1500
+Karnataka,Kolar,Chintamani,Tomato,Hybrid,FAQ,02/12/2026,1300,2100,1750
+Karnataka,Kolar,Kolar,Tomato,Hybrid,FAQ,03/12/2026,1250,2050,1700
+Karnataka,Kolar,Kolar,Onion,Red,FAQ,03/12/2026,NR,NR,NR
+Karnataka,Kolar,Kolar,Tomato,Hybrid,FAQ,31/02/2026,1250,2050,1700
+Karnataka,Kolar,Chintamani,Tomato,Hybrid,FAQ,03/12/2026,1900,1800,1850
+

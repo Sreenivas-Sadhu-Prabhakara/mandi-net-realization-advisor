@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Mandi Net-Realization Advisor · Open MSME</title>
+<meta name="description" content="A free, offline, single-binary tool for Indian farmers and FPOs: import public mandi prices from Agmarknet or data.gov.in, enter what each market really costs you, and rank the markets by the net that lands in your hand after freight, commission, market fee, labour and transit loss — with price and net trend charts.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Mandi Net-Realization <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agriculture · India</p>
+    <h1>Mandi net-realization advisor: where will this lot actually net the most?</h1>
+    <p class="lede">Agmarknet and eNAM list the gross price at every mandi. The highest price is often not the best market: a far yard's extra ₹400 a quintal can vanish into a hired truck, a higher commission and the weight lost on the road. This ranks the markets you could reach by what lands in your hand.</p>
+    <div class="who">
+      <span class="pill">Farmers and FPOs deciding where to sell</span>
+      <span class="pill reg">Agmarknet · eNAM · data.gov.in · state APMC charges</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <ol class="steps">
+      <li><strong>Bring in public prices.</strong> Import a CSV of daily mandi prices — the min, max and modal price in rupees per quintal, by market, commodity, variety and grade — downloaded from <strong>data.gov.in</strong> or <strong>Agmarknet</strong>. Re-importing a corrected file replaces the old quote instead of doubling it.</li>
+      <li><strong>Describe each market you could reach.</strong> Distance; freight as a lump sum per trip, a rate per km (one way or both ways) or a rate per quintal; commission; market fee if it comes out of your payment; labour (hamali) per quintal; other per-quintal and per-lot charges; and the weight your produce loses on the way.</li>
+      <li><strong>Rank.</strong> Pick a commodity, a quantity and the vehicle. Every market with a price is ranked by net in hand, with the full working for each, how far each trails the best, and the price per quintal it would need to report to draw level.</li>
+      <li><strong>Look at the trend.</strong> A chart of the modal price — or of your own net per quintal — at each market over any window, with the change, mean, low and high.</li>
+    </ol>
+
+    <h2>A worked example</h2>
+    <p>Ten quintals (1,000 kg) of tomato, in a pickup that carries two tonnes. Three markets, with illustrative charges — not any real mandi's rates:</p>
+    <pre>                       Town           District (eNAM)   Metro terminal
+distance               12 km          48 km             165 km
+freight                ₹18/km both    ₹18/km both       ₹6,500 per trip
+commission             6%             4%                8%
+market fee (seller)    —              1%                —
+labour per quintal     ₹25            ₹30               ₹40
+other per lot          ₹50            ₹100              ₹300
+transit weight loss    —              1%                3%
+modal price            ₹1,600 /q      ₹1,800 /q         ₹2,200 /q</pre>
+    <p>The working at the district market, every step rounded to the paisa:</p>
+    <pre>sold          1,000 kg − 1% lost              =    990 kg
+gross         ₹1,800 × 9.90 q                 = ₹17,820.00
+commission    4% of gross                     −    ₹712.80
+market fee    1% of gross                     −    ₹178.20
+labour        ₹30 × 9.90 q                    −    ₹297.00
+other         per lot                         −    ₹100.00
+freight       1 trip × 96 km × ₹18            −  ₹1,728.00
+net in hand                                   = ₹14,804.00   (₹1,480.40 per quintal sent)</pre>
+    <p>And the ranking:</p>
+    <pre>1  District        ₹14,804.00
+2  Town            ₹14,308.00   ₹496.00 behind   would need ₹1,652.77 /q to match
+3  Metro terminal  ₹12,444.80   ₹2,359.20 behind would need ₹2,464.37 /q to match</pre>
+    <p>The metro yard quotes ₹400 a quintal more than the district market and still leaves ₹2,359 less in hand: the truck, the higher commission and thirty kilograms lost on the road eat the premium and more. That is the comparison a gross price list cannot make.</p>
+
+    <h2>Who it's for</h2>
+    <p>Farmers and <strong>farmer producer organisations</strong> in India deciding which mandi to send a lot to — and FPO staff pooling members' produce, who need the comparison on paper for a meeting. It works for any commodity Agmarknet or eNAM quotes per quintal.</p>
+
+    <h2>The public data and rules it works with</h2>
+    <p><strong>Agmarknet</strong> (agmarknet.gov.in) is the agricultural marketing information portal of the Directorate of Marketing and Inspection, Ministry of Agriculture and Farmers Welfare. It publishes arrivals and the minimum, maximum and modal price per quintal reported by regulated markets. The same daily prices are published as an open dataset on <strong>data.gov.in</strong>, <em>Current Daily Price of Various Commodities from Various Markets (Mandi)</em>. The tool reads both shapes of file, including data.gov.in's <code>Modal_x0020_Price</code> column names and report-style headers such as <code>Modal Price (Rs./Quintal)</code>, with day-first dates.</p>
+    <p><strong>eNAM</strong> (National Agriculture Market) is the online trading platform linking APMC mandis, run by the Small Farmers' Agribusiness Consortium for the Ministry of Agriculture and Farmers Welfare. A market can be flagged as an eNAM market so it shows in the ranking; the tool does not connect to eNAM.</p>
+    <p><strong>Market fee and commission</strong> are set under each state's own agricultural produce marketing (APMC) law and rules and by the market committee, and differ by state, market and commodity — including whether the buyer or the seller bears them. The <strong>model State/UT Agricultural Produce and Livestock Marketing (Promotion &amp; Facilitation) Act, 2017</strong> proposed reforms to these charges, but a model act binds no one until a state adopts it. So the tool ships <strong>no rate at all</strong>: every percentage and charge is yours to enter from your own mandi's current rules and your agent's bill.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/mandi-net-realization-advisor
+cd mandi-net-realization-advisor
+go build -o mandi-net-realization-advisor .
+./mandi-net-realization-advisor
+
+# choose a different port or data file
+./mandi-net-realization-advisor -addr 127.0.0.1:8138 -data ~/mandi.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. To try it before downloading anything, choose <strong>Import prices → Load illustrative sample</strong>: three sample markets marked “(sample)” with prices made up by a formula.</p>
+
+    <h2>What it stores, and what it never does</h2>
+    <p>One JSON file at the path given by <code>-data</code>, written atomically and readable only by you: your defaults, your markets and their costs, and the prices you imported. Money is held as whole paise and percentages as basis points — no floating-point arithmetic touches a rupee. The tool binds to loopback and makes <strong>no outbound network call of any kind</strong>: it does not fetch prices itself, has no account, no telemetry and no third-party script.</p>
+
+    <div class="featgrid">
+      <div class="feat"><h3>Net, not gross</h3><p>Commission, market fee, labour, other charges, freight and transit loss, each on its proper base — sale value, weight sold, weight sent or per lot.</p></div>
+      <div class="feat"><h3>Freight the way it is quoted</h3><p>Per trip, per km one way or both, or per quintal, in any combination, with the trip count from your vehicle's capacity.</p></div>
+      <div class="feat"><h3>Price to match</h3><p>The exact price per quintal each market would need to equal the best — the number to check when a trader calls with a better quote.</p></div>
+      <div class="feat"><h3>Stale prices sink</h3><p>A price older than your limit ranks below every fresh one and is flagged, so last week's spike cannot send the truck the wrong way.</p></div>
+      <div class="feat"><h3>Modal, min or max; latest or averaged</h3><p>Rank on what most produce fetched, plan cautiously on the minimum, or smooth a jumpy market with a mean over several days.</p></div>
+      <div class="feat"><h3>Trend charts</h3><p>Modal price, or your own net per quintal, at each market over any window, with change, mean, low and high.</p></div>
+    </div>
+
+    <div class="note">
+      <p><strong>Scope and accuracy.</strong> This is a planning aid. A reported modal price is what most produce fetched that day, not what your lot will fetch; prices move within the day and by quality. The ranking knows only the prices you imported and the costs you entered. It does not download prices, connect to eNAM, place bids, or know any state's market-fee or commission rates — check the current rules at your mandi and confirm the charges with the market committee and your commission agent before you load the vehicle.</p>
+    </div>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://github.com/Sreenivas-Sadhu-Prabhakara/mandi-net-realization-advisor">Source on GitHub</a> · <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

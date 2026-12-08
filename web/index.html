@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Mandi Net-Realization Advisor · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> Mandi Net-Realization <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your markets, costs and prices are stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Agriculture · India</p>
+    <h1>Where will this lot actually net the most?</h1>
+    <p class="lede">Agmarknet and eNAM show the gross price at each mandi. This takes those prices, subtracts what selling there really costs you — freight, commission, market fee, labour and the weight lost on the road — and ranks the markets by what lands in your hand.</p>
+    <div class="who">
+      <span class="pill">Farmers and FPOs deciding where to sell</span>
+      <span class="pill reg">Agmarknet · eNAM · data.gov.in mandi prices · state APMC charges</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="rank" aria-pressed="true">Where to sell</button>
+    <button type="button" data-tab="trend" aria-pressed="false">Price trends</button>
+    <button type="button" data-tab="markets" aria-pressed="false">Markets &amp; costs</button>
+    <button type="button" data-tab="import" aria-pressed="false">Import prices</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── ranking ───────── -->
+  <section class="card panel" id="panel-rank">
+    <h2>Markets ranked by what you take home</h2>
+    <p class="empty" id="rank-nodata" hidden>No prices yet. Import a price file under <strong>Import prices</strong>, or load the illustrative sample there to see how it works.</p>
+    <form id="rank-form" class="controls">
+      <div class="row3">
+        <div class="field"><label for="r-commodity">Commodity</label><select id="r-commodity"></select></div>
+        <div class="field"><label for="r-variety">Variety</label><select id="r-variety"></select></div>
+        <div class="field"><label for="r-asof">Prices as of</label><div class="inp"><input type="date" id="r-asof"></div></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="r-qty">Quantity <span class="hint">kg</span></label><div class="inp"><input type="number" id="r-qty" min="1" step="1"></div></div>
+        <div class="field"><label for="r-cap">Vehicle carries <span class="hint">kg per trip</span></label><div class="inp"><input type="number" id="r-cap" min="0" step="1"></div></div>
+        <div class="field"><label for="r-basis">Price used</label>
+          <select id="r-basis">
+            <option value="modal">Modal — what most produce fetched</option>
+            <option value="min">Minimum — a cautious plan</option>
+            <option value="max">Maximum — best lots only</option>
+          </select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="r-avg">Average over <span class="hint">days, 1 = latest day only</span></label><div class="inp"><input type="number" id="r-avg" min="1" max="90" step="1"></div></div>
+        <div class="field"><label for="r-age">Stale after <span class="hint">days</span></label><div class="inp"><input type="number" id="r-age" min="0" max="365" step="1"></div></div>
+        <div class="field btnfield"><button class="btn primary" type="submit">Rank markets</button> <a class="btn ghost" id="rank-csv" href="#" download>Download CSV</a></div>
+      </div>
+    </form>
+    <div id="rank-out"></div>
+  </section>
+
+  <!-- ───────── trends ───────── -->
+  <section class="card panel" id="panel-trend" hidden>
+    <h2>How prices and your net have moved</h2>
+    <form id="trend-form" class="controls">
+      <div class="row3">
+        <div class="field"><label for="t-commodity">Commodity</label><select id="t-commodity"></select></div>
+        <div class="field"><label for="t-variety">Variety</label><select id="t-variety"></select></div>
+        <div class="field"><label for="t-metric">Show</label>
+          <select id="t-metric">
+            <option value="modal">Modal price per quintal</option>
+            <option value="net">Your net per quintal (set-up markets)</option>
+          </select>
+        </div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="t-from">From</label><div class="inp"><input type="date" id="t-from"></div></div>
+        <div class="field"><label for="t-to">To</label><div class="inp"><input type="date" id="t-to"></div></div>
+        <div class="field btnfield"><button class="btn primary" type="submit">Show trend</button></div>
+      </div>
+    </form>
+    <div id="trend-out"></div>
+  </section>
+
+  <!-- ───────── markets ───────── -->
+  <section class="card panel" id="panel-markets" hidden>
+    <h2>Markets you could sell at, and what each costs you</h2>
+    <p class="hint">Enter only what comes out of <em>your</em> payment. In several states the market fee, and in some the commission, is charged to the buyer — leave those at nought. Commission, market fee and labour rates are set by each state's APMC Act and rules and by the market committee: <strong>check the current rates at your mandi</strong>. Every figure here is yours; the tool ships none.</p>
+    <div class="tablewrap">
+      <table class="breakdown board" id="market-table">
+        <thead><tr><th>Market</th><th class="num">Km</th><th>Freight</th><th class="num">Commission</th><th class="num">Market fee</th><th class="num">Labour /q</th><th class="num">Loss</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="market-empty" hidden>No markets set up yet.</p>
+
+    <h3 class="sub" id="market-form-title">Add a market</h3>
+    <form id="market-form">
+      <div class="row2">
+        <div class="field"><label for="m-name">Market name <span class="hint">as spelled in the price file</span></label><input type="text" id="m-name" list="market-names" required autocomplete="off"><datalist id="market-names"></datalist></div>
+        <div class="field"><label for="m-distance">Distance <span class="hint">km, one way</span></label><div class="inp"><input type="number" id="m-distance" min="0" max="5000" step="1" value="0"></div></div>
+      </div>
+      <div class="toggles">
+        <label><input type="checkbox" id="m-roundtrip" checked> Per-km freight is charged for the return trip too</label>
+        <label><input type="checkbox" id="m-enam"> This market trades on eNAM</label>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="m-trip">Freight per trip <span class="hint">₹ lump sum</span></label><input type="text" inputmode="decimal" id="m-trip" placeholder="0"></div>
+        <div class="field"><label for="m-km">Freight per km <span class="hint">₹</span></label><input type="text" inputmode="decimal" id="m-km" placeholder="0"></div>
+        <div class="field"><label for="m-fq">Freight per quintal <span class="hint">₹</span></label><input type="text" inputmode="decimal" id="m-fq" placeholder="0"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="m-comm">Commission <span class="hint">% of sale, check current rules</span></label><input type="text" inputmode="decimal" id="m-comm" placeholder="0"></div>
+        <div class="field"><label for="m-fee">Market fee <span class="hint">% if you pay it, check current rules</span></label><input type="text" inputmode="decimal" id="m-fee" placeholder="0"></div>
+        <div class="field"><label for="m-loss">Transit weight loss <span class="hint">%</span></label><input type="text" inputmode="decimal" id="m-loss" placeholder="0"></div>
+      </div>
+      <div class="row3">
+        <div class="field"><label for="m-labour">Labour / hamali <span class="hint">₹ per quintal</span></label><input type="text" inputmode="decimal" id="m-labour" placeholder="0"></div>
+        <div class="field"><label for="m-oq">Other <span class="hint">₹ per quintal</span></label><input type="text" inputmode="decimal" id="m-oq" placeholder="0"></div>
+        <div class="field"><label for="m-ol">Other <span class="hint">₹ per lot: entry, toll, food</span></label><input type="text" inputmode="decimal" id="m-ol" placeholder="0"></div>
+      </div>
+      <div class="field"><label for="m-notes">Notes</label><input type="text" id="m-notes" maxlength="300"></div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save market</button><button class="btn ghost" type="button" id="m-reset">Clear form</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── import ───────── -->
+  <section class="card panel" id="panel-import" hidden>
+    <h2>Bring in public mandi prices</h2>
+    <p class="hint">This tool never goes online. Download prices yourself and import the file here:</p>
+    <ol class="steps">
+      <li><strong>data.gov.in</strong> — the dataset <em>Current Daily Price of Various Commodities from Various Markets (Mandi)</em>, published from Agmarknet. Filter to your state or commodity and download CSV.</li>
+      <li><strong>Agmarknet</strong> (agmarknet.gov.in) — the price report for a commodity, state and date range. Open the downloaded report in a spreadsheet and save it as CSV.</li>
+      <li>Any spreadsheet of your own with columns for market, commodity, date and modal price (rupees per quintal), plus min, max, variety and grade if you have them.</li>
+    </ol>
+    <div class="field"><label for="i-file">Price file <span class="hint">CSV, up to 16 MB</span></label><input type="file" id="i-file" accept=".csv,text/csv"></div>
+    <div class="btnrow"><button class="btn primary" type="button" id="i-go">Import</button><a class="btn ghost" href="api/prices.csv" download>Export all prices</a><button class="btn ghost" type="button" id="i-sample">Load illustrative sample</button><button class="btn ghost danger" type="button" id="i-clear">Clear all prices</button></div>
+    <div id="import-report"></div>
+    <p class="note">A quote for the same day, market, commodity, variety and grade replaces the one already held, so re-importing a corrected file is safe. The sample's markets are marked “(sample)” and its prices are invented by a formula to show how the ranking works — they are not real quotes.</p>
+    <p class="hint">Holding <span id="price-count">0</span> quotes.</p>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Defaults for every ranking</h2>
+    <form id="settings-form">
+      <div class="field"><label for="s-place">Farm or collection centre <span class="hint">for the printout</span></label><input type="text" id="s-place" maxlength="120"></div>
+      <div class="row3">
+        <div class="field"><label for="s-qty">Quantity <span class="hint">kg</span></label><input type="number" id="s-qty" min="1" step="1"></div>
+        <div class="field"><label for="s-cap">Vehicle carries <span class="hint">kg per trip, 0 = one trip</span></label><input type="number" id="s-cap" min="0" step="1"></div>
+        <div class="field"><label for="s-basis">Price used</label>
+          <select id="s-basis"><option value="modal">Modal</option><option value="min">Minimum</option><option value="max">Maximum</option></select>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="s-avg">Average over <span class="hint">days</span></label><input type="number" id="s-avg" min="1" max="90" step="1"></div>
+        <div class="field"><label for="s-age">Stale after <span class="hint">days</span></label><input type="number" id="s-age" min="0" max="365" step="1"></div>
+      </div>
+      <div class="btnrow"><button class="btn primary" type="submit">Save defaults</button></div>
+    </form>
+    <p class="hint">Data file: <code id="data-file-full"></code> — one JSON file on this machine. Copy it to back up.</p>
+  </section>
+
+  <p class="note">A planning aid, not a price guarantee. Mandi prices move during the day and differ by lot quality; a reported modal price is what most produce fetched, not what yours will. The ranking knows only the prices you imported and the costs you entered. Confirm charges with the market committee and the commission agent before you load the vehicle.</p>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>Nothing leaves this machine</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
